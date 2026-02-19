@@ -1,0 +1,243 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0" version="29.4.0">
+  <diagram name="WeatherWise Architecture" id="jHIspLuQvt2PEVAOSh6M">
+    <mxGraphModel dx="1178" dy="-473" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-171" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=24;fontStyle=1;fontColor=#FF66B2;" value="🐰 Анимированный Тамагочи - Клиент-Серверная система с улучшенными анимациями 🐰" vertex="1">
+          <mxGeometry height="50" width="1200" x="1600" y="2450" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-172" parent="1" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#FFE6F0;strokeColor=#FF66B2;fontColor=#993366;strokeWidth=2;" value="СЕРВЕР (animated_server.py) - Flask приложение" vertex="1">
+          <mxGeometry height="960" width="550" x="1520" y="2520" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-173" parent="ydifSvVQQ7FqZEYnpbGd-172" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF99CC;fontColor=#FFFFFF;strokeColor=#FF66B2;fontStyle=1;" value="Flask приложение &amp; CORS" vertex="1">
+          <mxGeometry height="50" width="550" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-174" parent="ydifSvVQQ7FqZEYnpbGd-172" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#FFCC99;strokeColor=#FF9933;" value="pets = {} (словарь)🔒&lt;br&gt;lock = threading.Lock()" vertex="1">
+          <mxGeometry height="70" width="550" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-175" parent="ydifSvVQQ7FqZEYnpbGd-172" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#E6E6FA;strokeColor=#9370DB;" value="AnimatedTamagotchi (Класс питомца)" vertex="1">
+          <mxGeometry height="280" width="550" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-176" parent="ydifSvVQQ7FqZEYnpbGd-175" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=0;" value="📊 Атрибуты:&lt;br&gt;• pet_id, name, sprite (🐰)&lt;br&gt;• hunger, cleanliness, happiness, energy (0-100)&lt;br&gt;• age, is_alive, mood, owners&lt;br&gt;• animation_state, animation_frame, animation_timer&lt;br&gt;• last_update, messages" vertex="1">
+          <mxGeometry height="120" width="550" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-177" parent="ydifSvVQQ7FqZEYnpbGd-175" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="⚙️ Методы:&lt;br&gt;• update() - обновление состояния (decay_rate=0.001)&lt;br&gt;• get_current_sprite() - получение спрайта&lt;br&gt;• to_dict() - сериализация для API" vertex="1">
+          <mxGeometry height="90" width="550" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-178" parent="ydifSvVQQ7FqZEYnpbGd-175" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="🧠 Логика настроения:&lt;br&gt;hunger&lt;20 → sad | cleanliness&lt;30 → sad | happiness&gt;80 → happy | energy&lt;20 → sleeping | иначе idle/dead" vertex="1">
+          <mxGeometry height="40" width="550" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-179" parent="ydifSvVQQ7FqZEYnpbGd-172" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFF99;strokeColor=#FFCC00;fontStyle=1;" value="ANIMATION_FRAMES (Словарь анимаций)" vertex="1">
+          <mxGeometry height="140" width="550" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-180" parent="ydifSvVQQ7FqZEYnpbGd-179" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="8 состояний:&lt;br&gt;• idle: 1 кадр&lt;br&gt;• eating: 4 кадра&lt;br&gt;• cleaning: 4 кадра&lt;br&gt;• playing: 4 кадра&lt;br&gt;• sleeping: 2 кадра&lt;br&gt;• happy: 4 кадра&lt;br&gt;• sad: 2 кадра&lt;br&gt;• dead: 1 кадр" vertex="1">
+          <mxGeometry height="120" width="180" x="10" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-181" parent="ydifSvVQQ7FqZEYnpbGd-172" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFFCC;strokeColor=#33CC33;" value="generate_pet_response()&lt;br&gt;(Генерация ответов в чате)" vertex="1">
+          <mxGeometry height="80" width="550" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-182" parent="ydifSvVQQ7FqZEYnpbGd-181" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="• 6 типов настроения (happy,hungry,dirty,sad,very_happy,tired)&lt;br&gt;• Ключевые слова: привет, как дела, любишь, спасибо, играть и др." vertex="1">
+          <mxGeometry height="60" width="160" x="10" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-183" parent="ydifSvVQQ7FqZEYnpbGd-172" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#CCFFFF;strokeColor=#339999;" value="API ЭНДПОИНТЫ (Flask routes)" vertex="1">
+          <mxGeometry height="210" width="550" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-184" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="GET  / - HTML страница сервера (интерфейс)" vertex="1">
+          <mxGeometry height="20" width="550" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-185" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="GET  /api/health - проверка состояния сервера" vertex="1">
+          <mxGeometry height="20" width="550" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-186" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="GET  /api/ip - получение IP адреса сервера" vertex="1">
+          <mxGeometry height="20" width="550" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-187" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="GET  /api/pets - список всех питомцев" vertex="1">
+          <mxGeometry height="20" width="550" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-188" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="GET  /api/pet/&lt;pet_id&gt; - получить данные питомца" vertex="1">
+          <mxGeometry height="20" width="550" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-189" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="POST /api/pet/&lt;pet_id&gt;/join - присоединиться к питомцу" vertex="1">
+          <mxGeometry height="20" width="550" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-190" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="POST /api/pet/&lt;pet_id&gt;/{feed,clean,play,rest,message,rename} - действия" vertex="1">
+          <mxGeometry height="20" width="550" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-191" parent="ydifSvVQQ7FqZEYnpbGd-183" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="🔄 Каждое действие:&lt;br&gt;• Устанавливает animation_state на 3 секунды&lt;br&gt;• Запускает поток reset_animation()" vertex="1">
+          <mxGeometry height="40" width="550" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-192" parent="ydifSvVQQ7FqZEYnpbGd-172" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#FFCCCC;strokeColor=#CC3333;" value="АВТОСОХРАНЕНИЕ" vertex="1">
+          <mxGeometry height="90" width="550" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-193" parent="ydifSvVQQ7FqZEYnpbGd-192" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="• SAVE_FILE = &#39;animated_tamagotchi_save.json&#39;&lt;br&gt;• save_pets() / load_pets()&lt;br&gt;• auto_save_worker() - сохранение каждые 60 сек" vertex="1">
+          <mxGeometry height="60" width="550" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-194" parent="1" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#E6F3FF;strokeColor=#3399FF;fontColor=#003366;strokeWidth=2;" value="КЛИЕНТ (animated_client.py) - Tkinter приложение с анимациями" vertex="1">
+          <mxGeometry height="910" width="620" x="2180" y="2520" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-195" parent="ydifSvVQQ7FqZEYnpbGd-194" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#66CCFF;fontColor=#FFFFFF;strokeColor=#3399FF;fontStyle=1;" value="AnimatedTamagotchiClient&lt;br&gt;(Главный класс клиента)" vertex="1">
+          <mxGeometry height="50" width="620" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-196" parent="ydifSvVQQ7FqZEYnpbGd-194" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F0F0;strokeColor=#666666;" value="Настройки клиента" vertex="1">
+          <mxGeometry height="90" width="620" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-197" parent="ydifSvVQQ7FqZEYnpbGd-196" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="• server_url = http://localhost:5000&lt;br&gt;• pet_id = &#39;animated_pet&#39;&lt;br&gt;• owner_name = &#39;Хозяин&#39;&lt;br&gt;• update_interval = 2000ms&lt;br&gt;• degrade_interval = 10000ms" vertex="1">
+          <mxGeometry height="70" width="200" x="10" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-198" parent="ydifSvVQQ7FqZEYnpbGd-194" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;strokeColor=#CCCC00;" value="Параметры анимации" vertex="1">
+          <mxGeometry height="80" width="620" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-199" parent="ydifSvVQQ7FqZEYnpbGd-198" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="• animation_phase (волны)&lt;br&gt;• wag_angle (виляние хвостом)&lt;br&gt;• bounce_offset (подпрыгивание)&lt;br&gt;• eye_blink_timer (моргание)" vertex="1">
+          <mxGeometry height="60" width="240" x="10" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-200" parent="ydifSvVQQ7FqZEYnpbGd-194" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#FFFF99;strokeColor=#FF9900;" value="СОЗДАНИЕ УЛУЧШЕННЫХ СПРАЙТОВ (PIL)" vertex="1">
+          <mxGeometry height="170" width="620" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-201" parent="ydifSvVQQ7FqZEYnpbGd-200" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="🎨 Типы питомцев: cat (кот), dog (собака), fox (лиса)" vertex="1">
+          <mxGeometry height="20" width="620" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-202" parent="ydifSvVQQ7FqZEYnpbGd-200" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="📋 Состояния: idle, eating, cleaning, playing, sleeping, happy, sad, excited (8 состояний)" vertex="1">
+          <mxGeometry height="20" width="620" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-203" parent="ydifSvVQQ7FqZEYnpbGd-200" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🖼️ Кадров: 8 для каждого состояния (всего 8×8×3 = 192 спрайта)" vertex="1">
+          <mxGeometry height="20" width="620" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-204" parent="ydifSvVQQ7FqZEYnpbGd-200" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="✏️ Методы рисования:&lt;br&gt;• draw_animated_cat_fixed()&lt;br&gt;• draw_animated_dog_fixed()&lt;br&gt;• draw_animated_fox_fixed()" vertex="1">
+          <mxGeometry height="60" width="620" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-205" parent="ydifSvVQQ7FqZEYnpbGd-200" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="✨ Особенности: волнообразные движения, виляние хвостом, подпрыгивание, разные выражения рта, моргание" vertex="1">
+          <mxGeometry height="20" width="620" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-206" parent="ydifSvVQQ7FqZEYnpbGd-194" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#E6E6FA;strokeColor=#9370DB;" value="ИНТЕРФЕЙС ПОЛЬЗОВАТЕЛЯ (Tkinter)" vertex="1">
+          <mxGeometry height="310" width="620" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-207" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="1️⃣ Заголовок: &quot;Тамагочи Питомец - Продвинутая Анимация&quot;" vertex="1">
+          <mxGeometry height="20" width="620" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-208" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="2️⃣ Выбор питомца: Кот | Собака | Лиса (с подсветкой)" vertex="1">
+          <mxGeometry height="20" width="620" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-209" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="3️⃣ Статус бар: &quot;Подключено&quot; / &quot;Ошибка&quot; (с цветовой индикацией)" vertex="1">
+          <mxGeometry height="20" width="620" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-210" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="4️⃣ Фрейм питомца (Canvas 200x200) с анимацией" vertex="1">
+          <mxGeometry height="20" width="620" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-211" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="5️⃣ Информация: Имя питомца, возраст, настроение" vertex="1">
+          <mxGeometry height="20" width="620" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-212" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="6️⃣ Прогресс-бары (цветные): Голод, Чистота, Счастье, Энергия" vertex="1">
+          <mxGeometry height="20" width="620" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-213" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="7️⃣ Кнопки действий (3 ряда):" vertex="1">
+          <mxGeometry height="20" width="620" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-214" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="   Ряд1: 🍖 Покормить | 🛁 Помыть | 🎾 Поиграть&lt;br&gt;   Ряд2: 💤 Спать | 🐾 Погладить | 🏆 Взбодрить&lt;br&gt;   Ряд3: ✏️ Имя" vertex="1">
+          <mxGeometry height="60" width="620" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-215" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="8️⃣ Чат с питомцем (ScrolledText + поле ввода + кнопка Отправить)" vertex="1">
+          <mxGeometry height="20" width="620" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-216" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="9️⃣ Информационная панель: текущая анимация, время обновления" vertex="1">
+          <mxGeometry height="20" width="620" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-217" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="🔟 Предупреждение: ⚠️ Показатели ухудшаются со временем!" vertex="1">
+          <mxGeometry height="20" width="620" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-218" parent="ydifSvVQQ7FqZEYnpbGd-206" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🎨 Цветовая маркировка чата: system (#666), human (#0066CC), pet (#CC3300), action (#6633CC)" vertex="1">
+          <mxGeometry height="20" width="620" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-219" parent="ydifSvVQQ7FqZEYnpbGd-194" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#FFE5CC;strokeColor=#FF9933;" value="СИСТЕМА АНИМАЦИИ" vertex="1">
+          <mxGeometry height="90" width="620" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-220" parent="ydifSvVQQ7FqZEYnpbGd-219" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="⚙️ Методы анимации:&lt;br&gt;• animate_pet() - основной цикл (каждые animation_speed мс)&lt;br&gt;• show_loading_animation() - при загрузке&lt;br&gt;• show_fallback_emoji() - при ошибке загрузки спрайта" vertex="1">
+          <mxGeometry height="60" width="620" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-221" parent="ydifSvVQQ7FqZEYnpbGd-194" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#CCCCCC;strokeColor=#666666;fontStyle=1;" value="ПОТОКИ ВЫПОЛНЕНИЯ" vertex="1">
+          <mxGeometry height="80" width="620" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-222" parent="ydifSvVQQ7FqZEYnpbGd-221" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="• Поток подключения connect()&lt;br&gt;• schedule_update() (каждые 2 сек)&lt;br&gt;• schedule_degrade() (каждые 10 сек)&lt;br&gt;• animate_pet() (анимация)" vertex="1">
+          <mxGeometry height="60" width="220" x="10" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-223" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-173" target="ydifSvVQQ7FqZEYnpbGd-174">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-224" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-173" target="ydifSvVQQ7FqZEYnpbGd-175">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-225" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-175" target="ydifSvVQQ7FqZEYnpbGd-179">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-226" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-173" target="ydifSvVQQ7FqZEYnpbGd-183">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-227" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-183" target="ydifSvVQQ7FqZEYnpbGd-181">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-228" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-174" target="ydifSvVQQ7FqZEYnpbGd-192">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-229" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-195" target="ydifSvVQQ7FqZEYnpbGd-196">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-230" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-195" target="ydifSvVQQ7FqZEYnpbGd-198">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-231" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-195" target="ydifSvVQQ7FqZEYnpbGd-200">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-232" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-195" target="ydifSvVQQ7FqZEYnpbGd-206">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-233" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-195" target="ydifSvVQQ7FqZEYnpbGd-219">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-234" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-219" target="ydifSvVQQ7FqZEYnpbGd-221">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-235" edge="1" parent="1" source="ydifSvVQQ7FqZEYnpbGd-195" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#FF3333;strokeWidth=2;dashed=1;" target="ydifSvVQQ7FqZEYnpbGd-173" value="🔗 HTTP запросы (REST API)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2310" y="2550" />
+              <mxPoint x="1795" y="2550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-236" parent="1" style="swimlane;whiteSpace=wrap;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;rounded=1;fillColor=#F8F9FA;strokeColor=#333333;" value="УСЛОВНЫЕ ОБОЗНАЧЕНИЯ" vertex="1">
+          <mxGeometry height="230" width="280" x="2870" y="2570" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-237" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="💗 Розовый - серверная часть (Flask)" vertex="1">
+          <mxGeometry height="20" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-238" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="💙 Голубой - клиентская часть (Tkinter)" vertex="1">
+          <mxGeometry height="20" width="280" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-239" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="📦 Цилиндр - хранилища данных" vertex="1">
+          <mxGeometry height="20" width="280" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-240" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🎨 Желтый - анимации и спрайты" vertex="1">
+          <mxGeometry height="20" width="280" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-241" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="📋 Сиреневый - интерфейс пользователя" vertex="1">
+          <mxGeometry height="20" width="280" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-242" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🔷 Синий - главные классы" vertex="1">
+          <mxGeometry height="20" width="280" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-243" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🟢 Зеленый - генерация ответов" vertex="1">
+          <mxGeometry height="20" width="280" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-244" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🔴 Красный - автосохранение" vertex="1">
+          <mxGeometry height="20" width="280" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-245" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="⚡ Серый - потоки выполнения" vertex="1">
+          <mxGeometry height="20" width="280" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ydifSvVQQ7FqZEYnpbGd-246" parent="ydifSvVQQ7FqZEYnpbGd-236" style="text;whiteSpace=wrap;html=1;rounded=0;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;" value="🔴 Красная пунктирная линия - HTTP связь" vertex="1">
+          <mxGeometry height="20" width="280" y="210" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
